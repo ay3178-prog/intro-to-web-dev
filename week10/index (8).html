@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Language Trip</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3eadf;
+      color: #3b2a20;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-family: "Courier New", monospace;
+    }
+    .card {
+      background-color: white;
+      border: 1px solid #d8c8b4;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+    }
+    .even {
+      background-color: #f3eadf;
+    }
+    li {
+      padding: 5px;
+      list-style: none;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    input {
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title"></h1>
+  <p id="sentence"></p>
+
+  <div class="card">
+    <label for="name-input">Your name: </label>
+    <input type="text" id="name-input" placeholder="Type your name">
+    <p>
+      Nights:
+      <button id="nights-minus">-</button>
+      <span id="nights-count"></span>
+      <button id="nights-plus">+</button>
+    </p>
+    <p>
+      Travelers:
+      <button id="travelers-minus">-</button>
+      <span id="travelers-count"></span>
+      <button id="travelers-plus">+</button>
+    </p>
+    <button id="new-trip">New random trip</button>
+  </div>
+
+  <div class="card">
+    <h2 id="cost-heading"></h2>
+    <p id="breakdown"></p>
+    <p id="per-person"></p>
+    <p id="message"></p>
+  </div>
+
+  <div class="card">
+    <h2 id="phrases-heading"></h2>
+    <ul id="phrases"></ul>
+  </div>
+
+  <script>
+    // ---------- helper functions ----------
+    function pickRandom(array) {
+      return array[Math.floor(Math.random() * array.length)]
+    }
+
+    function randomBetween(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min
+    }
+
+    // ---------- things that never change (const) ----------
+    // cities and languages line up by position, so one index picks both
+    const cities = ['Istanbul', 'Madrid', 'Jaipur', 'Rome', 'Mexico City']
+    const languages = ['Turkish', 'Spanish', 'Hindi', 'Italian', 'Spanish']
+    const phrases = [
+      'Hello',
+      'Thank you',
+      'How much is this?',
+      'Where is the train station?',
+      'I am learning your language',
+      'Can you speak more slowly?',
+      'The food is delicious'
+    ]
+    const tripTypes = ['study trip', 'food tour', 'music trip', 'culture trip']
+    const budget = 1500
+    const MIN_NIGHTS = 1
+    const MAX_NIGHTS = 14
+    const MIN_TRAVELERS = 1
+    const MAX_TRAVELERS = 6
+
+    // ---------- STATE: everything that can change (let) ----------
+    let cityIndex
+    let tripType
+    let pricePerNight
+    let flightPrice
+    let howMany
+    let nights = randomBetween(2, 9)
+    let travelers = randomBetween(1, 4)
+    let name = ''
+
+    // picks new random trip details (does not touch nights, travelers, or name)
+    function newTrip() {
+      cityIndex = randomBetween(0, cities.length - 1)
+      tripType = pickRandom(tripTypes)
+      pricePerNight = randomBetween(6000, 18000) / 100   // $60.00 to $180.00
+      flightPrice = randomBetween(300, 900)              // per person
+      howMany = randomBetween(3, phrases.length)
+    }
+
+    // ---------- render(): draws the whole page from state ----------
+    function render() {
+      const city = cities[cityIndex]
+      const language = languages[cityIndex]
+
+      // real arithmetic
+      const hotelTotal = nights * pricePerNight
+      const flightTotal = flightPrice * travelers
+      const totalCost = hotelTotal + flightTotal
+      const perPerson = totalCost / travelers
+
+      // booleans from comparisons
+      const isOverBudget = perPerson > budget
+      const isLongTrip = nights >= 7
+
+      // ternaries for values
+      const travelerWord = travelers === 1 ? 'traveler' : 'travelers'
+      const nightWord = nights === 1 ? 'night' : 'nights'
+      const tripLength = isLongTrip ? 'a long stay' : 'a quick getaway'
+      // if the name box is empty, fall back to "Your"
+      const owner = name.trim() === '' ? 'Your' : `${name.trim()}'s`
+
+      // template literal
+      const sentence = `${travelers} ${travelerWord} going to ${city} for ${nights} ${nightWord} on a ${tripType} to practice ${language}. That is ${tripLength}!`
+
+      // if / else if / else
+      let message
+      if (isOverBudget) {
+        message = `Over budget by $${(perPerson - budget).toFixed(2)} each. Maybe fewer nights?`
+      } else if (perPerson > budget * 0.75) {
+        message = 'Tight, but doable. Pack snacks!'
+      } else {
+        message = 'Great deal! Book it before the price changes.'
+      }
+
+      // put it all on the page
+      document.querySelector('#title').textContent = `${owner} Random Trip: ${city}`
+      document.querySelector('#sentence').textContent = sentence
+      document.querySelector('#nights-count').textContent = nights
+      document.querySelector('#travelers-count').textContent = travelers
+      document.querySelector('#cost-heading').textContent = 'Cost Breakdown'
+      document.querySelector('#breakdown').textContent =
+        `Hotel: ${nights} ${nightWord} x $${pricePerNight.toFixed(2)} = $${hotelTotal.toFixed(2)} | ` +
+        `Flights: ${travelers} x $${flightPrice.toFixed(2)} = $${flightTotal.toFixed(2)} | ` +
+        `Total: $${totalCost.toFixed(2)}`
+      document.querySelector('#per-person').textContent =
+        `Per person: $${perPerson.toFixed(2)} (budget is $${budget.toFixed(2)})`
+      document.querySelector('#message').textContent = message
+
+      // for loop + % for striped rows
+      document.querySelector('#phrases-heading').textContent =
+        `${howMany} phrases to learn in ${language}`
+      let listHTML = ''
+      for (let i = 0; i < howMany; i++) {
+        const rowClass = i % 2 === 0 ? 'even' : ''
+        listHTML += `<li class="${rowClass}">${i + 1}. ${phrases[i]}</li>`
+      }
+      document.querySelector('#phrases').innerHTML = listHTML
+
+      // guards: disable buttons at the limits
+      document.querySelector('#nights-minus').disabled = nights <= MIN_NIGHTS
+      document.querySelector('#nights-plus').disabled = nights >= MAX_NIGHTS
+      document.querySelector('#travelers-minus').disabled = travelers <= MIN_TRAVELERS
+      document.querySelector('#travelers-plus').disabled = travelers >= MAX_TRAVELERS
+    }
+
+    // ---------- controls: change state, then render() ----------
+    document.querySelector('#nights-minus').addEventListener('click', function () {
+      if (nights > MIN_NIGHTS) nights--
+      render()
+    })
+
+    document.querySelector('#nights-plus').addEventListener('click', function () {
+      if (nights < MAX_NIGHTS) nights++
+      render()
+    })
+
+    document.querySelector('#travelers-minus').addEventListener('click', function () {
+      if (travelers > MIN_TRAVELERS) travelers--
+      render()
+    })
+
+    document.querySelector('#travelers-plus').addEventListener('click', function () {
+      if (travelers < MAX_TRAVELERS) travelers++
+      render()
+    })
+
+    document.querySelector('#new-trip').addEventListener('click', function () {
+      newTrip()
+      render()
+    })
+
+    // input listener: updates as you type
+    document.querySelector('#name-input').addEventListener('input', function (event) {
+      name = event.target.value
+      render()
+    })
+
+    // ---------- start ----------
+    newTrip()
+    render()
+  </script>
+
+</body>
+</html>
