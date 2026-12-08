@@ -11,10 +11,10 @@
       href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/var.css?v=3" />
-    <link rel="stylesheet" href="css/xstyle.css?v=3" />
+    <link rel="stylesheet" href="css/var.css?v=5" />
+    <link rel="stylesheet" href="css/xstyle.css?v=5" />
     <!-- final.css = everything new i added for the final -->
-    <link rel="stylesheet" href="css/final.css?v=3" />
+    <link rel="stylesheet" href="css/final.css?v=5" />
   </head>
 
   <body>
@@ -185,12 +185,46 @@
         </ul>
       </section>
 
-      <!-- PHRASES: four flashcards, one per language. click a card to flip it.
-           the phrases come from data/phrases.json and a new set shows up every day (js/home.js) -->
+      <!-- PHRASES: four flashcards, one phrase from each of my blog stories. click a card to flip it -->
       <section class="phrases">
         <h2>Phrases that I have learned and want to share :)</h2>
-        <div class="flashcards" id="flashcards">
-          <p class="flash-loading">loading...</p>
+        <div class="flashcards">
+          <button class="flashcard" type="button">
+            <span class="flash-inner">
+              <span class="flash-front">
+                <span class="flash-language">Hindi</span>
+                <span class="flash-phrase">Dheere dheere</span>
+              </span>
+              <span class="flash-back">slowly, slowly</span>
+            </span>
+          </button>
+          <button class="flashcard" type="button">
+            <span class="flash-inner">
+              <span class="flash-front">
+                <span class="flash-language">Spanish</span>
+                <span class="flash-phrase">&iquest;C&oacute;mo se dice...?</span>
+              </span>
+              <span class="flash-back">how do you say...?</span>
+            </span>
+          </button>
+          <button class="flashcard" type="button">
+            <span class="flash-inner">
+              <span class="flash-front">
+                <span class="flash-language">Turkish</span>
+                <span class="flash-phrase">Kolay gelsin</span>
+              </span>
+              <span class="flash-back">may it come easy to you</span>
+            </span>
+          </button>
+          <button class="flashcard" type="button">
+            <span class="flash-inner">
+              <span class="flash-front">
+                <span class="flash-language">Italian</span>
+                <span class="flash-phrase">Piano piano si va lontano</span>
+              </span>
+              <span class="flash-back">slowly, slowly, you go far</span>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -217,6 +251,6 @@
 
     <!-- GSAP (week 14), one script tag, nothing to install -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-    <script src="js/home.js?v=3"></script>
+    <script src="js/home.js?v=5"></script>
   </body>
 </html>

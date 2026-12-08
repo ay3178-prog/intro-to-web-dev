@@ -1,43 +1,114 @@
 // GALLERY OF PHRASES JS: search, one card you can hear, and people adding their own phrases
+//
+// WHERE I LEARNED THIS:
+// - state at the top + one render() + listeners: week 10
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week10/Week10_1/DOM_Events_Listeners/README.md
+// - the search box that updates as you type: week 11
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week11/User_Input/README.md
+// - making the cards with createElement + textContent: weeks 10 + 11
+// - each added phrase is an object, saved in local storage: weeks 11 + 12
+// - the red outline on empty boxes (novalidate + .was-validated): Bootstrap form validation docs
+//   https://getbootstrap.com/docs/5.3/forms/validation/
+// - the Hear it button: taught myself from MDN (see speak.js)
 
 // only ONE card gets the "hear it" button: Kolay gelsin, the phrase from my Turkish story
-const AUDIO_CARD_ID = 17
+const AUDIO_PHRASE = 'Kolay gelsin'
 
 // ---------- STATE (let) ----------
 let phrases = []      // mine + added, once they arrive
 let searchText = ''
 
 // ---------- WHICH CARDS SHOW ----------
-function visiblePhrases() {
+// a card shows if the search box is empty, or if its language, phrase or meaning has the search in it
+function matchesSearch(p) {
   const search = searchText.trim().toLowerCase()
-  if (search === '') return phrases
-  // search the language, the phrase, and the meaning
-  return phrases.filter((p) => `${p.language} ${p.phrase} ${p.meaning}`.toLowerCase().includes(search))
+  if (search === '') return true
+  const words = (p.language + ' ' + p.phrase + ' ' + p.meaning).toLowerCase()
+  return words.includes(search) // includes = does this text have the search in it?
+}
+
+// ---------- ONE CARD ----------
+// i build each card piece by piece and fill it with textContent.
+// textContent always shows text as plain text, so if someone types code into the form, it can't run
+function makeCard(p) {
+  const card = document.createElement('div')
+  card.classList.add('phrase-card')
+  if (p.added) card.classList.add('is-added')
+
+  const language = document.createElement('span')
+  language.classList.add('card-language')
+  language.textContent = p.language
+
+  const phrase = document.createElement('span')
+  phrase.classList.add('card-phrase')
+  phrase.textContent = p.phrase
+
+  const meaning = document.createElement('span')
+  meaning.classList.add('card-meaning')
+  meaning.textContent = p.meaning
+
+  card.appendChild(language)
+  card.appendChild(phrase)
+  card.appendChild(meaning)
+
+  // the one card with audio
+  if (!p.added && p.phrase === AUDIO_PHRASE) {
+    const hear = document.createElement('button')
+    hear.classList.add('hear-btn')
+    hear.textContent = '🔈 Hear it'
+    hear.addEventListener('click', function () {
+      document.querySelector('#status').textContent = speak(p.phrase, p.lang)
+    })
+    card.appendChild(hear)
+  }
+
+  // phrases people added get an x so they can take theirs back out
+  if (p.added) {
+    const remove = document.createElement('button')
+    remove.classList.add('remove-btn')
+    remove.textContent = '×'
+    remove.setAttribute('aria-label', 'Remove ' + p.phrase)
+    remove.addEventListener('click', function () {
+      removePhrase(p)
+    })
+    card.appendChild(remove)
+  }
+
+  return card
 }
 
 // ---------- render(): draws the cards from state ----------
 function render() {
-  const list = visiblePhrases()
-  const status = document.querySelector('#status')
+  const cards = document.querySelector('#cards')
+  cards.innerHTML = '' // clear out the old cards first
+
+  let shown = 0
+  for (let i = 0; i < phrases.length; i++) {
+    if (matchesSearch(phrases[i])) {
+      cards.appendChild(makeCard(phrases[i]))
+      shown++
+    }
+  }
 
   // only show a message when the search finds nothing
-  status.textContent = list.length === 0 ? `Nothing matches "${searchText.trim()}" yet. Add it below!` : ''
+  document.querySelector('#status').textContent =
+    shown === 0 ? `Nothing matches "${searchText.trim()}" yet. Add it below!` : ''
+}
 
-  let html = ''
-  for (let i = 0; i < list.length; i++) {
-    const p = list[i]
-    // added phrases get a little remove button, mine don't
-    const remove = p.added ? `<button class="remove-btn" type="button" data-remove="${p.id}" aria-label="Remove ${escapeHTML(p.phrase)}">&times;</button>` : ''
-    html += `
-      <div class="phrase-card ${p.added ? 'is-added' : ''} ${p.id === AUDIO_CARD_ID ? 'has-audio' : ''}">
-        ${remove}
-        <span class="card-language">${escapeHTML(p.language)}</span>
-        <span class="card-phrase">${escapeHTML(p.phrase)}</span>
-        <span class="card-meaning">${escapeHTML(p.meaning)}</span>
-        ${p.id === AUDIO_CARD_ID ? `<button class="hear-btn" type="button" data-hear="${p.id}">&#128264; Hear it</button>` : ''}
-      </div>`
+// ---------- REMOVING AN ADDED PHRASE ----------
+// make new lists that keep everything except the one you clicked
+function removePhrase(target) {
+  const keptAdded = []
+  const keptAll = []
+  for (let i = 0; i < phrases.length; i++) {
+    if (phrases[i] !== target) {
+      keptAll.push(phrases[i])
+      if (phrases[i].added) keptAdded.push(phrases[i])
+    }
   }
-  document.querySelector('#cards').innerHTML = html
+  phrases = keptAll
+  saveAddedPhrases(keptAdded)
+  render()
 }
 
 // ---------- LISTENERS ----------
@@ -47,29 +118,9 @@ document.querySelector('#search').addEventListener('input', function (event) {
   render()
 })
 
-// one listener on the whole grid for the hear + remove buttons
-// (the cards get rebuilt every render, so listeners on each card would disappear)
-document.querySelector('#cards').addEventListener('click', function (event) {
-  const hear = event.target.closest('[data-hear]')
-  if (hear) {
-    // ids can be numbers (mine) or strings (added), so i compare them as strings
-    const p = phrases.find((x) => String(x.id) === hear.dataset.hear)
-    if (p) document.querySelector('#status').textContent = speak(p.native || p.phrase, p.lang || '')
-    return
-  }
-
-  const remove = event.target.closest('[data-remove]')
-  if (remove) {
-    const kept = getAddedPhrases().filter((x) => x.id !== remove.dataset.remove)
-    saveAddedPhrases(kept)
-    phrases = phrases.filter((x) => String(x.id) !== remove.dataset.remove)
-    render()
-  }
-})
-
-// ---------- ADDING A PHRASE ----------
+// adding a phrase
 document.querySelector('#add-form').addEventListener('submit', function (event) {
-  event.preventDefault() // stops the page from reloading and losing everything (week 8 form thing)
+  event.preventDefault() // stops the page from reloading and losing everything
 
   const form = this
   const language = document.querySelector('#add-language').value.trim()
@@ -84,14 +135,9 @@ document.querySelector('#add-form').addEventListener('submit', function (event) 
     return
   }
 
-  // capital first letter so "turkish" and "Turkish" look the same
-  const niceLanguage = language.charAt(0).toUpperCase() + language.slice(1).toLowerCase()
-
   // a new phrase is an object, just like the ones in my json (week 12)
   const newPhrase = {
-    id: 'added-' + Date.now(), // Date.now() is different every millisecond, so ids never repeat
-    language: niceLanguage,
-    lang: VOICE_CODES[niceLanguage.toLowerCase()] || '',
+    language: language,
     phrase: phrase,
     meaning: meaning,
     added: true,
@@ -99,10 +145,13 @@ document.querySelector('#add-form').addEventListener('submit', function (event) 
 
   const added = getAddedPhrases()
   added.push(newPhrase)
-  saveAddedPhrases(added)
+  saveAddedPhrases(added) // JSON.stringify -> local storage
   phrases.push(newPhrase)
 
-  form.reset() // clears the boxes (and i clear the state behind them too)
+  // clear the boxes
+  document.querySelector('#add-language').value = ''
+  document.querySelector('#add-phrase').value = ''
+  document.querySelector('#add-meaning').value = ''
   form.classList.remove('was-validated')
   searchText = ''
   document.querySelector('#search').value = ''

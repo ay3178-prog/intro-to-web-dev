@@ -1,6 +1,25 @@
+// WHERE I LEARNED THIS (not from class, i taught myself this one):
+// - MDN, Using the Web Speech API (the "speech synthesis" part):
+//   https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API
+// - MDN, SpeechSynthesisUtterance.lang: if you don't set it, the browser uses the page's <html lang>,
+//   which is "en" on my site. that's why "Kolay gelsin" came out in English at first.
+//   https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisUtterance/lang
+// - MDN, SpeechSynthesisUtterance.voice: you can hand it one of the voices from getVoices()
+//   https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisUtterance/voice
+// - MDN, speechSynthesis.getVoices(): the list of voices on the computer. they load a little late,
+//   which is why i listen for "voiceschanged" at the bottom
+//   https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices
+//
+// HOW IT WORKS, step by step:
+// 1. make an "utterance" = the words you want said
+// 2. tell it the language (tr-TR = Turkish from Türkiye)
+// 3. look through the computer's voices for one whose language starts with "tr"
+// 4. if there is one, use it. if not, the browser falls back to English (still figuring that part out)
+// 5. speechSynthesis.speak() says it out loud
+
 // SPEAK: reads a phrase out loud in the right accent
 // i use the browser's built in voice (Web Speech API), so there's nothing to download
-// the gallery and the quiz both use this one function so i only had to write it once
+// the Kolay gelsin card and the before/after page both use this one function
 
 // lang looks like 'tr-TR' or 'hi-IN' (it's in phrases.json for every phrase)
 function speak(text, lang) {
@@ -20,7 +39,13 @@ function speak(text, lang) {
   // the first 2 letters are the language: 'tr-TR' -> 'tr'
   const short = lang.slice(0, 2)
   const voices = window.speechSynthesis.getVoices()
-  const match = voices.find((v) => v.lang.toLowerCase().startsWith(short))
+  const match = short ? voices.find((v) => v.lang.toLowerCase().startsWith(short)) : null
+
+  // BUG #2: i was only setting voice.lang, and on my mac it STILL used the american voice.
+  // you have to actually hand it the turkish voice you found, not just say the language
+  if (match) {
+    voice.voice = match
+  }
 
   window.speechSynthesis.speak(voice)
 

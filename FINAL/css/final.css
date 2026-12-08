@@ -114,18 +114,12 @@ nav ul {
   margin: 0 auto;
 }
 
-.flash-loading {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--muted);
-}
-
 .flashcard {
   height: 220px;
   padding: 0;
   border: none;
   background: none;
-  perspective: 1000px; /* this is what makes the flip look 3D */
+  perspective: 1000px; /* gives the flip some depth (week 7) */
   cursor: pointer;
   font-family: var(--body-font);
 }
@@ -135,15 +129,15 @@ nav ul {
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
+  transition: transform 0.6s; /* week 7: transforms + transitions */
 }
 
+/* clicking adds .is-flipped (week 10 classList), and the card turns over */
 .flashcard.is-flipped .flash-inner {
   transform: rotateY(180deg);
 }
 
-/* the front and back sit on top of each other, the back starts turned around */
+/* the front and back sit on top of each other */
 .flash-front,
 .flash-back {
   position: absolute;
@@ -155,8 +149,8 @@ nav ul {
   gap: 10px;
   padding: 20px;
   border-radius: var(--radius);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  /* the faces swap halfway through the flip (0.3s), when the card is sideways and you can't see it */
+  transition: opacity 0s linear 0.3s;
 }
 
 .flash-front {
@@ -164,12 +158,22 @@ nav ul {
   box-shadow: 8px 8px 0 var(--rust);
 }
 
+/* the back starts hidden and turned around, so it reads the right way once the card flips */
 .flash-back {
+  opacity: 0;
   background: var(--rust);
   color: var(--paper);
   font-size: 1.15rem;
   transform: rotateY(180deg);
-  box-shadow: 8px 8px 0 var(--mustard);
+  box-shadow: -8px 8px 0 var(--mustard);
+}
+
+.flashcard.is-flipped .flash-front {
+  opacity: 0;
+}
+
+.flashcard.is-flipped .flash-back {
+  opacity: 1;
 }
 
 .flash-language {
@@ -203,11 +207,6 @@ nav ul {
 }
 
 /* ---------- BLOG ---------- */
-/* stops the sticky header from covering the title when you come from another page's dropdown */
-.post {
-  scroll-margin-top: 90px;
-}
-
 /* scrollspy: the language you're reading gets filled in */
 .jump-links a.is-active {
   background: var(--paper);
@@ -715,9 +714,13 @@ h3 {
 }
 
 /* REDUCE MOTION (week 14): the prof's three lines, plus my spinning record and the card flip.
-   GSAP checks this too in my js, and just skips the animations */
+   from https://github.com/Kadee80/WebDevF26/blob/main/Week14/GSAP_ScrollTrigger/README.md
+   the !important beats the styles GSAP puts on, so nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .hero-text h1,
+  .hero-line,
+  .music-btn {
     opacity: 1 !important;
     transform: none !important;
   }

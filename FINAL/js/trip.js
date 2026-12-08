@@ -1,3 +1,11 @@
+// WHERE I LEARNED THIS:
+// - pickRandom + randomBetween: week 9
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week09/Week9_2/Math_Random_Content/README.md
+// - state + render() + the steppers with limits: week 10
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week10/Week10_1/DOM_Events_Listeners/README.md
+// - the trips as objects with a method, saved in local storage: week 12
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week12/JS_Objects/README.md
+
 // TRIP PLANNING CALCULATOR JS
 // this started as my week 9 homework, got buttons in week 10 and objects in week 12.
 // for the final i moved it into the site, and the phrases now come from the Gallery of Phrases
@@ -159,14 +167,21 @@ function render() {
   // the phrases are pulled from the Gallery of Phrases for this trip's language
   // (so if someone adds a Turkish phrase in the gallery, it shows up on Istanbul trips too)
   document.querySelector('#phrases-heading').textContent = 'Phrases from Gallery'
-  const tripPhrases = galleryPhrases.filter((p) => p.language === trip.language)
-  let listHTML = ''
-  for (let i = 0; i < tripPhrases.length; i++) {
-    const rowClass = i % 2 === 0 ? 'even' : '' // the % stripes from week 9
-    listHTML += `<li class="${rowClass}">${escapeHTML(tripPhrases[i].phrase)} <span>(${escapeHTML(tripPhrases[i].meaning)})</span></li>`
+  const list = document.querySelector('#phrases')
+  list.innerHTML = ''
+  let count = 0
+  for (let i = 0; i < galleryPhrases.length; i++) {
+    const p = galleryPhrases[i]
+    if (p.language === trip.language) {
+      const li = document.createElement('li')
+      if (count % 2 === 0) li.classList.add('even') // the % stripes from week 9
+      // textContent so phrases people typed show up as plain text
+      li.textContent = `${p.phrase} (${p.meaning})`
+      list.appendChild(li)
+      count++
+    }
   }
-  document.querySelector('#phrases').innerHTML =
-    listHTML || '<li>loading phrases...</li>' // shows until the gallery phrases arrive
+  if (count === 0) list.innerHTML = '<li>loading phrases...</li>' // shows until the phrases arrive
 
   // guards: disable buttons at the limits
   document.querySelector('#nights-minus').disabled = nights <= MIN_NIGHTS
@@ -198,13 +213,14 @@ document.querySelector('#travelers-plus').addEventListener('click', function () 
 
 // PROBLEM i ran into: with only 5 trips, "New random trip" kept giving me the SAME city again
 // (1 in 5 chance every click), so it looked like the button was broken.
-// fix: keep picking until it's a different trip than the one on the screen
+// fix: if it picks the trip that's already showing, take the next one in the list instead.
+// % makes it wrap around, so after the last trip it goes back to the first (week 9)
 function pickNewTrip() {
-  let next = pickRandom(trips)
-  while (next === trip) {
-    next = pickRandom(trips)
+  let i = randomBetween(0, trips.length - 1)
+  if (trips[i] === trip) {
+    i = (i + 1) % trips.length
   }
-  return next
+  return trips[i]
 }
 
 // roll a new trip, then save it
@@ -231,12 +247,14 @@ if (savedTrip) {
 render()
 
 // the phrases arrive after the page loads (week 13), so i draw again once they're here
-getAllPhrases()
-  .then((list) => {
-    galleryPhrases = list
+async function loadPhrases() {
+  try {
+    galleryPhrases = await getAllPhrases()
     render()
-  })
-  .catch((err) => {
+  } catch (err) {
     console.error(err)
     document.querySelector('#phrases').innerHTML = '<li>The phrases got lost in translation.</li>'
-  })
+  }
+}
+
+loadPhrases()
