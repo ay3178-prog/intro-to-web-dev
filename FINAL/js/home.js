@@ -47,7 +47,7 @@ song.addEventListener('pause', function () {
 const languages = ['Hindi', 'Spanish', 'Turkish', 'Italian']
 
 async function getPhrases() {
-  const response = await fetch('data/phrases.json')
+  const response = await fetch('data/phrases.json?v=3')
   // fetch says "success" even on a 404, so i check myself
   if (!response.ok) {
     throw new Error(`Couldn't load phrases (status ${response.status})`)

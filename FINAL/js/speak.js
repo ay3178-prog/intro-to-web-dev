@@ -39,3 +39,15 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.getVoices()
   window.speechSynthesis.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices())
 }
+
+// BEFORE (my first try, kept for the before/after demo page):
+// i didn't tell the browser what language the phrase was, so it used the default English voice
+// and read "Kolay gelsin" like it was English words. it sounded so wrong lol
+function speakBefore(text) {
+  if (!('speechSynthesis' in window)) return 'Sorry, your browser can\'t speak yet.'
+  window.speechSynthesis.cancel()
+  const voice = new SpeechSynthesisUtterance(text)
+  voice.lang = 'en-US' // what it fell back to before i set the language
+  window.speechSynthesis.speak(voice)
+  return ''
+}

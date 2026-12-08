@@ -8,7 +8,7 @@ const VOICE_CODES = { hindi: 'hi-IN', spanish: 'es-ES', turkish: 'tr-TR', italia
 
 // my phrases (week 13: the data isn't there when the page loads, it arrives)
 async function getMyPhrases() {
-  const response = await fetch('data/phrases.json')
+  const response = await fetch('data/phrases.json?v=3')
   // fetch says "success" even on a 404, so i check myself
   if (!response.ok) {
     throw new Error(`Couldn't load phrases (status ${response.status})`)

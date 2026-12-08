@@ -1,4 +1,7 @@
-// GALLERY OF PHRASES JS: search, hear it, and people adding their own phrases
+// GALLERY OF PHRASES JS: search, one card you can hear, and people adding their own phrases
+
+// only ONE card gets the "hear it" button: Kolay gelsin, the phrase from my Turkish story
+const AUDIO_CARD_ID = 17
 
 // ---------- STATE (let) ----------
 let phrases = []      // mine + added, once they arrive
@@ -26,12 +29,12 @@ function render() {
     // added phrases get a little remove button, mine don't
     const remove = p.added ? `<button class="remove-btn" type="button" data-remove="${p.id}" aria-label="Remove ${escapeHTML(p.phrase)}">&times;</button>` : ''
     html += `
-      <div class="phrase-card ${p.added ? 'is-added' : ''}">
+      <div class="phrase-card ${p.added ? 'is-added' : ''} ${p.id === AUDIO_CARD_ID ? 'has-audio' : ''}">
         ${remove}
         <span class="card-language">${escapeHTML(p.language)}</span>
         <span class="card-phrase">${escapeHTML(p.phrase)}</span>
         <span class="card-meaning">${escapeHTML(p.meaning)}</span>
-        <button class="hear-btn" type="button" data-hear="${p.id}" aria-label="Hear ${escapeHTML(p.phrase)}">&#128264;</button>
+        ${p.id === AUDIO_CARD_ID ? `<button class="hear-btn" type="button" data-hear="${p.id}">&#128264; Hear it</button>` : ''}
       </div>`
   }
   document.querySelector('#cards').innerHTML = html

@@ -11,9 +11,11 @@ My language blog. At the midterm it was something you could only read: my storie
 
 ## What I added
 **Learn (my proposal)**
-- **Gallery of Phrases:** all my phrases on cards (language, phrase, meaning). You can search them, hear them out loud, and add your own. Added phrases save on your computer, so they're still there after a refresh.
+- **Gallery of Phrases:** all my phrases on cards (language, phrase, meaning). You can search them and add your own. Added phrases save on your computer, so they're still there after a refresh. One card, Kolay gelsin, has a **Hear it** button that says it out loud in a Turkish voice.
 - **Practice quiz:** 10 questions from the gallery. Pick the meaning, the box turns gold if you're right, and your streak goes up.
 - **Trip Planning Calculator:** my week 9 to 12 homework, moved into the site. It picks a random trip, works out the cost, and pulls phrases from the gallery for that language.
+
+**Something I learned on my own (not from class):** the Hear it button uses the browser's built-in voices (the Web Speech API, from MDN).
 
 **The rest of the site**
 - **Home:** the title comes in with a GSAP timeline, my own play/pause music button, and four flashcards (one per language) that flip over. They change every day.
@@ -29,6 +31,7 @@ My language blog. At the midterm it was something you could only read: my storie
 - **Bootstrap:** the form on the Gallery page, recolored so it matches my site
 
 ## What went wrong
+- **The Hear it button sounded English.** At first I didn't tell the browser what language the phrase was, so it read "Kolay gelsin" with an English voice. Setting the language to `tr-TR` fixed it. You can hear both on the [before and after page](https://ay3178-prog.github.io/intro-to-web-dev/FINAL/audio-demo.html).
 - **The trip calculator kept giving me the same city.** With only 5 trips, clicking "New random trip" landed on the same one about 1 in 5 times, so it looked broken. Now it keeps picking until it's a different trip.
 - **The blog links stopped too high.** The stories hadn't faded in yet, so they were still shifted down when GSAP measured them. I fixed it by using `offsetTop`, which ignores the animation.
 - **Two quiz answers said "hello".** Every language has a "hello", so now the quiz skips meanings that are already on a button.
@@ -50,6 +53,7 @@ FINAL/
 ├── gallery.html    Gallery of Phrases
 ├── practice.html   quiz
 ├── trip.html       Trip Planning Calculator
+├── audio-demo.html before/after of the Hear it button (for my presentation)
 ├── about.html
 ├── contact.html
 ├── css/            var.css + xstyle.css (midterm), final.css (new)
@@ -62,7 +66,7 @@ FINAL/
 ## Sources
 - GSAP docs (gsap.com) and class notes, week 14
 - Bootstrap 5.3 (getbootstrap.com)
-- MDN, Web Speech API, for the "hear it" button
+- MDN, Web Speech API, for the Hear it button (I learned this one on my own)
 - Class notes, week 13, for fetch + JSON
 - W3Schools, HTML audio
 - Music: "Foreign" by Moavii, from freetouse.com

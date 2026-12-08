@@ -89,7 +89,6 @@ function render() {
 
   document.querySelector('#next').classList.toggle('is-hidden', !answered)
   document.querySelector('#next').textContent = questionNumber === total - 1 ? 'See my score' : 'Next'
-  if (!answered) document.querySelector('#hear-note').textContent = ''
 }
 
 // ---------- ANSWERING ----------
@@ -126,13 +125,6 @@ document.querySelector('#next').addEventListener('click', function () {
 
 document.querySelector('#again').addEventListener('click', newRound)
 
-document.querySelector('#hear').addEventListener('click', function () {
-  const current = questions[questionNumber]
-  if (current) {
-    document.querySelector('#hear-note').textContent = speak(current.native || current.phrase, current.lang || '')
-  }
-})
-
 // ---------- START ----------
 async function start() {
   try {
@@ -141,7 +133,6 @@ async function start() {
   } catch (err) {
     console.error(err)
     document.querySelector('#phrase').textContent = 'The quiz got lost in translation. Try refreshing!'
-    document.querySelector('#hear').disabled = true
   }
 }
 

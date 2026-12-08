@@ -215,9 +215,10 @@ nav ul {
 }
 
 /* the phrase in each story: just the words in quotes, in orange. no line, no translation */
-.story-quote {
-  border-left: none;
+blockquote.story-quote {
+  margin: 20px 0;
   padding: 0;
+  border-left: none;
   color: var(--rust);
   font-size: 1.4rem;
 }
@@ -273,7 +274,7 @@ nav ul {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 22px 22px 48px;
+  padding: 22px;
   border-left: 4px solid var(--rust);
   border-radius: var(--radius);
   background: var(--card);
@@ -301,32 +302,40 @@ nav ul {
   color: var(--ink);
 }
 
-.hear-btn,
+/* the one card with audio gets a small rust outline button under the meaning */
+.hear-btn {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: 1px solid var(--rust);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--rust);
+  font-family: var(--body-font);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.hear-btn:hover {
+  background: var(--rust);
+  color: var(--white);
+}
+
+/* little x on phrases people added, so they can take theirs back out */
 .remove-btn {
   position: absolute;
-  border: none;
-  background: none;
-  cursor: pointer;
-  border-radius: 50%;
-  line-height: 1;
-}
-
-.hear-btn {
-  right: 14px;
-  bottom: 12px;
-  font-size: 1.1rem;
-  padding: 6px;
-}
-
-.remove-btn {
   right: 10px;
   top: 8px;
-  font-size: 1.3rem;
-  color: var(--muted);
   padding: 2px 8px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.hear-btn:hover,
 .remove-btn:hover {
   background: var(--sand);
 }
@@ -636,6 +645,41 @@ h3 {
 .trip-phrases .even,
 .detail-list li:nth-child(odd) {
   background: var(--paper);
+}
+
+/* ---------- BEFORE / AFTER AUDIO PAGE (for my presentation) ---------- */
+.demo {
+  display: flex;
+  justify-content: center;
+  padding: 72px 40px;
+}
+
+.demo-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 40px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--mustard);
+  text-align: center;
+}
+
+.demo-card h1 {
+  color: var(--navy);
+  font-size: 3rem;
+  margin: 0 0 28px;
+}
+
+.demo-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.demo-buttons p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 /* ---------- PHONES ---------- */

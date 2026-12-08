@@ -79,7 +79,6 @@ const STORAGE_KEY = 'savedTrip'
 let trip
 let nights = randomBetween(2, 9)
 let travelers = randomBetween(1, 4)
-let name = ''
 let galleryPhrases = [] // the gallery phrases, empty until they arrive
 
 // ---------- local storage ----------
@@ -116,14 +115,8 @@ function render() {
   // ternaries for values
   const travelerWord = travelers === 1 ? 'traveler' : 'travelers'
   const nightWord = nights === 1 ? 'night' : 'nights'
-  const tripLength = isLongTrip ? 'a long stay' : 'a quick getaway'
+  const tripLength = isLongTrip ? 'long stay' : 'quick getaway'
   const directWord = trip.hasDirectFlight ? 'Yes' : 'No'
-  // if you typed your name, the sentence starts with it
-  const who = name.trim() === '' ? '' : `${name.trim()}: `
-
-  // template literal
-  const sentence = `${who}${travelers} ${travelerWord} going to ${trip.city} for ${nights} ${nightWord} on a ${trip.tripType} to practice ${trip.language}. That is ${tripLength}!`
-
   // if / else if / else
   let message
   if (isOverBudget) {
@@ -135,7 +128,6 @@ function render() {
   }
 
   // put it all on the page
-  document.querySelector('#sentence').textContent = sentence
   document.querySelector('#nights-count').textContent = nights
   document.querySelector('#travelers-count').textContent = travelers
   document.querySelector('#cost-heading').textContent = 'the cost'
@@ -151,7 +143,13 @@ function render() {
   // details: loop over Object.keys, so adding a key adds a row
   document.querySelector('#details-heading').textContent = 'the details'
   const keys = Object.keys(trip.details)
-  let detailsHTML = `<li>Direct flight from New York: ${directWord}</li>`
+  // the city, language and kind of trip go first (template literals, week 9)
+  let detailsHTML = `
+    <li>City: ${trip.city}</li>
+    <li>Language: ${trip.language}</li>
+    <li>Trip: ${trip.tripType}, ${nights} ${nightWord} (${tripLength})</li>
+    <li>Travelers: ${travelers} ${travelerWord}</li>
+    <li>Direct flight from New York: ${directWord}</li>`
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i]
     detailsHTML += `<li>${key}: ${trip.details[key]}</li>`
@@ -220,12 +218,6 @@ document.querySelector('#new-trip').addEventListener('click', function () {
 document.querySelector('#clear-trip').addEventListener('click', function () {
   localStorage.removeItem(STORAGE_KEY)
   trip = pickNewTrip()
-  render()
-})
-
-// input listener: updates as you type
-document.querySelector('#name-input').addEventListener('input', function (event) {
-  name = event.target.value
   render()
 })
 
