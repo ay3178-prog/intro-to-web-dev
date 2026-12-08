@@ -1,23 +1,21 @@
-// HOME PAGE JS: hero timeline, my music button, and the phrase of the day
+// HOME PAGE JS: hero timeline, my music button, and the phrase flashcards
 
 // if someone turned animations off on their computer, i skip mine (same as my css)
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- 1. HERO TIMELINE (GSAP, week 14) ----------
-// each line comes in after the one before it finishes, no delays to calculate
+// the title, then the line under it, then the music button, one after the other
 // i used .from() because the css already puts everything where it should END up
 if (!reduceMotion) {
   const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
-  tl.from('.hero-text .eyebrow', { opacity: 0, y: 20, duration: 0.5 })
-    .from('.hero-text h1', { opacity: 0, y: 40, duration: 0.8 })
+  tl.from('.hero-text h1', { opacity: 0, y: 40, duration: 0.8 })
     .from('.hero-line', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3') // starts a little early so it feels smooth
-    .from('.hero-buttons .button', { opacity: 0, y: 20, duration: 0.4, stagger: 0.15 })
     .from('.music-btn', { opacity: 0, scale: 0.8, duration: 0.4 })
 }
 
 // ---------- 2. MUSIC BUTTON ----------
-// the midterm used the default audio player, which looked grey and random on my hero
-// now it's my own button. browsers block autoplay anyway, so a button is the honest way
+// the default audio player looked grey and random on my hero, so i made my own button.
+// browsers block autoplay anyway, so a button is the only way music can start
 const song = document.querySelector('#song')
 const musicBtn = document.querySelector('#music-btn')
 const musicLabel = document.querySelector('#music-label')
@@ -30,8 +28,7 @@ musicBtn.addEventListener('click', function () {
   }
 })
 
-// i update the button when the audio actually starts/stops (not just when you click)
-// so the label can't lie if something else pauses it
+// the label changes when the song actually starts/stops, so it can't say the wrong thing
 song.addEventListener('play', function () {
   musicLabel.textContent = 'Pause the music'
   musicBtn.classList.add('is-playing')
@@ -44,9 +41,10 @@ song.addEventListener('pause', function () {
   musicBtn.setAttribute('aria-pressed', 'false')
 })
 
-// ---------- 3. PHRASE OF THE DAY (fetch, week 13) ----------
-// the data is NOT there when the page loads, it arrives. so: loading -> phrase, or loading -> error
-let todaysPhrase = null // state: stays null until the json shows up
+// ---------- 3. FLASHCARDS (fetch, week 13) ----------
+// one card per language. every day each card moves to the next phrase for that language,
+// and when it gets to the end of the list it loops back to the start
+const languages = ['Hindi', 'Spanish', 'Turkish', 'Italian']
 
 async function getPhrases() {
   const response = await fetch('data/phrases.json')
@@ -57,55 +55,52 @@ async function getPhrases() {
   return await response.json()
 }
 
-// same phrase all day, new one tomorrow
-// days since 1970 % how many phrases = a spot in the list that moves by 1 every day
-function pickForToday(phrases) {
-  const daysSince1970 = Math.floor(Date.now() / (1000 * 60 * 60 * 24))
-  return phrases[daysSince1970 % phrases.length]
+// how many days since 1970. it goes up by 1 every day, so it's my "today" number
+function dayNumber() {
+  return Math.floor(Date.now() / (1000 * 60 * 60 * 24))
 }
 
-function renderDaily() {
-  document.querySelector('#daily-language').textContent = todaysPhrase.language
-  // hindi gets the real script AND the english letters, so you can read it either way
-  const isHindi = todaysPhrase.language === 'Hindi'
-  document.querySelector('#daily-phrase').innerHTML = isHindi
-    ? `${todaysPhrase.phrase} <span class="native">${todaysPhrase.native}</span>`
-    : todaysPhrase.phrase
-  document.querySelector('#daily-meaning').textContent = `"${todaysPhrase.meaning}" · ${todaysPhrase.note}`
+function renderCards(phrases) {
+  const today = dayNumber()
+  let html = ''
+  for (let i = 0; i < languages.length; i++) {
+    const list = phrases.filter((p) => p.language === languages[i])
+    // % makes it loop: day 7 with 7 phrases goes back to phrase 0
+    const p = list[today % list.length]
+    html += `
+      <button class="flashcard" type="button" aria-label="${p.language}: ${p.phrase}. Click to flip.">
+        <span class="flash-inner">
+          <span class="flash-front">
+            <span class="flash-language">${p.language}</span>
+            <span class="flash-phrase">${p.phrase}</span>
+          </span>
+          <span class="flash-back">${p.meaning}</span>
+        </span>
+      </button>`
+  }
+  document.querySelector('#flashcards').innerHTML = html
 }
 
-async function showDaily() {
+// click a card to flip it (classList, week 11)
+// one listener on the whole row, because the cards get made after the page loads
+document.querySelector('#flashcards').addEventListener('click', function (event) {
+  const card = event.target.closest('.flashcard')
+  if (card) card.classList.toggle('is-flipped')
+})
+
+async function showCards() {
   try {
     const phrases = await getPhrases()
-    todaysPhrase = pickForToday(phrases)
-    renderDaily()
+    renderCards(phrases)
   } catch (err) {
     console.error(err)
-    // if the json can't load (like opening the file without a server), the page still makes sense
-    document.querySelector('#daily-language').textContent = 'Hmm, the phrase got lost in translation.'
-    document.querySelector('#reveal-btn').disabled = true
-    document.querySelector('#daily-hear').disabled = true
+    document.querySelector('#flashcards').innerHTML =
+      '<p class="flash-loading">The phrases got lost in translation. Try refreshing!</p>'
   }
 }
 
-// reveal button: shows/hides the meaning with classList (week 11)
-const revealBtn = document.querySelector('#reveal-btn')
-revealBtn.addEventListener('click', function () {
-  const meaning = document.querySelector('#daily-meaning')
-  meaning.classList.toggle('is-shown')
-  // ternary for the button words
-  revealBtn.textContent = meaning.classList.contains('is-shown') ? 'Hide the meaning' : 'Reveal the meaning'
-})
+showCards()
 
-document.querySelector('#daily-hear').addEventListener('click', function () {
-  if (todaysPhrase) {
-    // speak() hands back a warning if the voice is missing, or '' if it's fine
-    document.querySelector('#daily-note').textContent = speak(todaysPhrase.native, todaysPhrase.lang)
-  }
-})
-
-showDaily()
-
-/* RESTRAINT (the prof asked for this): the hero timeline is the only animation on this page.
-   i did NOT add scroll animations here because the carousel is already moving,
-   and two moving things fighting for attention felt like a demo, not a design. */
+/* what i decided NOT to animate: the hero timeline is the only GSAP on this page.
+   no scroll animations here, because the photo carousel is already moving
+   and two moving things at once felt like too much. */

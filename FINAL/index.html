@@ -36,13 +36,13 @@
               <li><a href="blog.html#italian">Italian</a></li>
             </ul>
           </li>
-          <!-- NEW for the final: second dropdown for the pages you can actually use -->
+          <!-- Learn: this was my proposal for the final, the pages you can actually use -->
           <li class="has-dropdown">
-            <a href="phrasebook.html">Learn</a>
+            <a href="gallery.html">Learn</a>
             <ul>
-              <li><a href="phrasebook.html">Phrasebook</a></li>
+              <li><a href="gallery.html">Gallery of Phrases</a></li>
               <li><a href="practice.html">Practice quiz</a></li>
-              <li><a href="trip.html">Trip planner</a></li>
+              <li><a href="trip.html">Trip Planning Calculator</a></li>
             </ul>
           </li>
           <li><a href="about.html">About</a></li>
@@ -58,13 +58,8 @@
         <!-- FINAL: the text comes in one piece at a time with a GSAP timeline now (js/home.js)
              the midterm did this with a css keyframe, but that moved everything at once -->
         <div class="hero-text">
-          <p class="eyebrow">a language blog</p>
           <h1>Lost in Translation</h1>
           <p class="hero-line">A way to stay connected with the cultures and people you care about.</p>
-          <div class="hero-buttons">
-            <a class="button" href="blog.html">Read the blog</a>
-            <a class="button button-outline" href="practice.html">Practice a phrase</a>
-          </div>
 
           <!-- music: the audio tag is still here (W3Schools HTML Audio + loop pages)
                but i hid the default player and made my own play/pause button -->
@@ -83,7 +78,6 @@
       <section class="intro-split">
         <img class="intro-photo" src="img/aparna.jpg" alt="Photo of Aparna" />
         <div>
-          <p class="post-label">hello &middot; namaste &middot; hola &middot; merhaba &middot; ciao</p>
           <h2>Hi, I'm Aparna.</h2>
           <p>
             I speak English, Hindi, Spanish and Turkish, and I'm learning Italian right now.
@@ -97,8 +91,7 @@
       <!-- CAROUSEL: the blog photos slide sideways, click one to jump to that story.
            the cards are written 4 times so the loop never shows a gap -->
       <section class="carousel">
-        <p class="eyebrow">the stories</p>
-        <h2>Where my languages live</h2>
+        <h2>The stories</h2>
         <div class="carousel-window">
           <div class="carousel-track">
           <a class="slide" href="blog.html#hindi">
@@ -192,34 +185,12 @@
         </ul>
       </section>
 
-      <!-- PHRASES: one phrase from each language, styled like the quotes in the blog -->
+      <!-- PHRASES: four flashcards, one per language. click a card to flip it.
+           the phrases come from data/phrases.json and a new set shows up every day (js/home.js) -->
       <section class="phrases">
-        <p class="eyebrow">phrases i live by</p>
-        <h2>Little words, big lessons</h2>
-        <div class="phrase-grid">
-          <blockquote><span class="post-label">Hindi</span>Dheere dheere<small>slowly, slowly</small></blockquote>
-          <blockquote><span class="post-label">Spanish</span>&iquest;C&oacute;mo se dice...?<small>how do you say...?</small></blockquote>
-          <blockquote><span class="post-label">Turkish</span>Kolay gelsin<small>may it come easy to you</small></blockquote>
-          <blockquote><span class="post-label">Italian</span>Piano piano si va lontano<small>slowly, slowly, you go far</small></blockquote>
-        </div>
-      </section>
-
-      <!-- NEW: PHRASE OF THE DAY
-           the phrase comes from data/phrases.json with fetch (week 13)
-           everything inside the card gets filled in by js/home.js -->
-      <section class="daily">
-        <div class="daily-card">
-          <p class="eyebrow">phrase of the day</p>
-          <p class="daily-language" id="daily-language">loading...</p>
-          <h2 class="daily-phrase" id="daily-phrase"></h2>
-          <!-- the meaning stays hidden until you click reveal (classList toggle) -->
-          <p class="daily-meaning" id="daily-meaning"></p>
-          <div class="daily-buttons">
-            <button class="button" id="reveal-btn" type="button">Reveal the meaning</button>
-            <button class="button button-ghost" id="daily-hear" type="button">&#128264; Hear it</button>
-          </div>
-          <p class="hear-note" id="daily-note"></p>
-          <p class="daily-more">Want more? <a href="phrasebook.html">Open the phrasebook</a> or <a href="practice.html">quiz yourself</a>.</p>
+        <h2>Phrases that I have learned and want to share :)</h2>
+        <div class="flashcards" id="flashcards">
+          <p class="flash-loading">loading...</p>
         </div>
       </section>
 
@@ -235,7 +206,7 @@
     <footer class="site-footer">
       <ul>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="phrasebook.html">Phrasebook</a></li>
+        <li><a href="gallery.html">Gallery of Phrases</a></li>
         <li><a href="practice.html">Practice</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact me</a></li>
@@ -246,8 +217,6 @@
 
     <!-- GSAP (week 14), one script tag, nothing to install -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-    <!-- speak.js = my little "hear it" helper, the phrasebook + quiz use it too -->
-    <script src="js/speak.js"></script>
     <script src="js/home.js"></script>
   </body>
 </html>

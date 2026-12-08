@@ -1,6 +1,6 @@
 // SPEAK: reads a phrase out loud in the right accent
 // i use the browser's built in voice (Web Speech API), so there's nothing to download
-// home page, phrasebook and quiz all use this one function so i only had to write it once
+// the gallery and the quiz both use this one function so i only had to write it once
 
 // lang looks like 'tr-TR' or 'hi-IN' (it's in phrases.json for every phrase)
 function speak(text, lang) {
