@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost in Translation | Phrasebook</title>
+    <!-- Google Fonts: Courier Prime & DM Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- bootstrap goes FIRST so my own css wins after it (that's how i got rid of the default blue) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/var.css" />
+    <link rel="stylesheet" href="css/xstyle.css" />
+    <!-- final.css = everything new i added for the final -->
+    <link rel="stylesheet" href="css/final.css" />
+  </head>
+
+  <body>
+    <!-- HEADER: logo on the left, nav on the right, it sticks to the top when you scroll -->
+    <header class="site-header">
+      <!-- logo goes back to the home page -->
+      <a class="logo" href="index.html">LT</a>
+
+      <nav>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <!-- dropdown: i made a list inside a list -->
+          <li class="has-dropdown">
+            <a href="blog.html">Languages</a>
+            <ul>
+              <li><a href="blog.html#hindi">Hindi</a></li>
+              <li><a href="blog.html#spanish">Spanish</a></li>
+              <li><a href="blog.html#turkish">Turkish</a></li>
+              <li><a href="blog.html#italian">Italian</a></li>
+            </ul>
+          </li>
+          <!-- NEW for the final: second dropdown for the pages you can actually use -->
+          <li class="has-dropdown">
+            <a href="phrasebook.html" class="current">Learn</a>
+            <ul>
+              <li><a href="phrasebook.html">Phrasebook</a></li>
+              <li><a href="practice.html">Practice quiz</a></li>
+              <li><a href="trip.html">Trip planner</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- INTRO: same rust band as the blog -->
+      <section class="page-intro rust-band">
+        <p class="eyebrow">learn</p>
+        <h1>The Phrasebook</h1>
+        <p>Every phrase I actually use, in four languages. Search, filter, and click one to hear it.</p>
+
+        <!-- search: filters the cards as you type (input listener) -->
+        <div class="search-wrap">
+          <label for="search" class="visually-hidden">Search phrases</label>
+          <input id="search" type="search" class="search-box" placeholder="Try &quot;thank you&quot; or &quot;merhaba&quot;" autocomplete="off" />
+        </div>
+
+        <!-- filter buttons: data-language says which one each button shows -->
+        <ul class="jump-links filter-list">
+          <li><button class="filter-btn is-active" data-language="All" type="button">All</button></li>
+          <li><button class="filter-btn" data-language="Hindi" type="button">Hindi</button></li>
+          <li><button class="filter-btn" data-language="Spanish" type="button">Spanish</button></li>
+          <li><button class="filter-btn" data-language="Turkish" type="button">Turkish</button></li>
+          <li><button class="filter-btn" data-language="Italian" type="button">Italian</button></li>
+        </ul>
+      </section>
+
+      <!-- CARDS: all filled in by js/phrasebook.js from data/phrases.json -->
+      <section class="phrasebook">
+        <!-- says "loading...", then "showing 7 of 28", or the error message -->
+        <p class="result-count" id="status" aria-live="polite">Loading phrases...</p>
+        <div class="phrase-cards" id="cards"></div>
+      </section>
+    </main>
+
+    <!-- BOOTSTRAP MODAL: opens when you click a card. i restyled it in final.css so it matches my site -->
+    <div class="modal fade" id="phraseModal" tabindex="-1" aria-labelledby="modal-phrase" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <p class="post-label" id="modal-language"></p>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <h2 id="modal-phrase"></h2>
+            <p class="modal-native" id="modal-native"></p>
+            <blockquote id="modal-meaning"></blockquote>
+            <p id="modal-note"></p>
+            <p class="tags-inline"><span id="modal-category"></span></p>
+          </div>
+          <div class="modal-footer">
+            <p class="hear-note" id="modal-hear-note"></p>
+            <button type="button" class="button" id="modal-hear">&#128264; Hear it</button>
+            <a class="button button-ghost" id="modal-practice" href="practice.html">Practice this language</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="phrasebook.html">Phrasebook</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+      </ul>
+      <p>&copy; 2026 Aparna &middot; Lost in Translation</p>
+      <p class="credit">Music: "Foreign" by Moavii, from freetouse.com</p>
+    </footer>
+
+    <!-- bootstrap's javascript (the modal needs it) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/speak.js"></script>
+    <script src="js/phrasebook.js"></script>
+  </body>
+</html>

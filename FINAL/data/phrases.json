@@ -1,0 +1,33 @@
+[
+  { "id": 1, "language": "Hindi", "lang": "hi-IN", "phrase": "Namaste", "native": "नमस्ते", "meaning": "hello", "category": "greetings", "note": "Hands together, a little nod. Works with literally anyone." },
+  { "id": 2, "language": "Hindi", "lang": "hi-IN", "phrase": "Dhanyavaad", "native": "धन्यवाद", "meaning": "thank you", "category": "polite", "note": "The formal thank you. With family, people usually just say thanks in English." },
+  { "id": 3, "language": "Hindi", "lang": "hi-IN", "phrase": "Dheere dheere", "native": "धीरे धीरे", "meaning": "slowly, slowly", "category": "life lessons", "note": "My Hindi motto. No rush, it comes with time." },
+  { "id": 4, "language": "Hindi", "lang": "hi-IN", "phrase": "Aap kaise hain?", "native": "आप कैसे हैं?", "meaning": "how are you? (polite)", "category": "greetings", "note": "Use aap with elders. It is the respectful you." },
+  { "id": 5, "language": "Hindi", "lang": "hi-IN", "phrase": "Mujhe thodi thodi Hindi aati hai", "native": "मुझे थोड़ी थोड़ी हिंदी आती है", "meaning": "I know a little Hindi", "category": "learning", "note": "Say this first and everyone gets patient and warm." },
+  { "id": 6, "language": "Hindi", "lang": "hi-IN", "phrase": "Kitne ka hai?", "native": "कितने का है?", "meaning": "how much is it?", "category": "travel", "note": "The market question. Asking in Hindi usually gets a better price." },
+  { "id": 7, "language": "Hindi", "lang": "hi-IN", "phrase": "Phir milenge", "native": "फिर मिलेंगे", "meaning": "see you again", "category": "greetings", "note": "A softer goodbye, like we will definitely meet again." },
+
+  { "id": 8, "language": "Spanish", "lang": "es-ES", "phrase": "Hola", "native": "Hola", "meaning": "hello", "category": "greetings", "note": "The h is silent!" },
+  { "id": 9, "language": "Spanish", "lang": "es-ES", "phrase": "Gracias", "native": "Gracias", "meaning": "thank you", "category": "polite", "note": "Muchas gracias if they really helped you out." },
+  { "id": 10, "language": "Spanish", "lang": "es-ES", "phrase": "¿Cómo se dice...?", "native": "¿Cómo se dice...?", "meaning": "how do you say...?", "category": "learning", "note": "The question that has started more conversations for me than anything." },
+  { "id": 11, "language": "Spanish", "lang": "es-ES", "phrase": "¿Puede hablar más despacio?", "native": "¿Puede hablar más despacio?", "meaning": "can you speak more slowly?", "category": "learning", "note": "Nobody minds. People are happy you are trying." },
+  { "id": 12, "language": "Spanish", "lang": "es-ES", "phrase": "Poco a poco", "native": "Poco a poco", "meaning": "little by little", "category": "life lessons", "note": "Basically the Spanish version of dheere dheere." },
+  { "id": 13, "language": "Spanish", "lang": "es-ES", "phrase": "¿Dónde está el baño?", "native": "¿Dónde está el baño?", "meaning": "where is the bathroom?", "category": "travel", "note": "Learn this one before you land. Trust me." },
+  { "id": 14, "language": "Spanish", "lang": "es-ES", "phrase": "Mucho gusto", "native": "Mucho gusto", "meaning": "nice to meet you", "category": "greetings", "note": "Say it with a smile and a handshake." },
+
+  { "id": 15, "language": "Turkish", "lang": "tr-TR", "phrase": "Merhaba", "native": "Merhaba", "meaning": "hello", "category": "greetings", "note": "The everyday hello, anytime and anywhere." },
+  { "id": 16, "language": "Turkish", "lang": "tr-TR", "phrase": "Teşekkür ederim", "native": "Teşekkür ederim", "meaning": "thank you", "category": "polite", "note": "A mouthful at first. Sağ ol is the casual version." },
+  { "id": 17, "language": "Turkish", "lang": "tr-TR", "phrase": "Kolay gelsin", "native": "Kolay gelsin", "meaning": "may it come easy to you", "category": "life lessons", "note": "Said to someone who is working hard. Also how I think about learning." },
+  { "id": 18, "language": "Turkish", "lang": "tr-TR", "phrase": "Afiyet olsun", "native": "Afiyet olsun", "meaning": "enjoy your meal", "category": "polite", "note": "You hear it every single time food shows up." },
+  { "id": 19, "language": "Turkish", "lang": "tr-TR", "phrase": "Ne kadar?", "native": "Ne kadar?", "meaning": "how much?", "category": "travel", "note": "Short and useful at every shop, including the ice cream ones." },
+  { "id": 20, "language": "Turkish", "lang": "tr-TR", "phrase": "Biraz Türkçe konuşuyorum", "native": "Biraz Türkçe konuşuyorum", "meaning": "I speak a little Turkish", "category": "learning", "note": "People light up when you say this one." },
+  { "id": 21, "language": "Turkish", "lang": "tr-TR", "phrase": "Satranç oynar mısın?", "native": "Satranç oynar mısın?", "meaning": "do you play chess?", "category": "travel", "note": "My personal favorite conversation starter." },
+
+  { "id": 22, "language": "Italian", "lang": "it-IT", "phrase": "Ciao", "native": "Ciao", "meaning": "hi / bye", "category": "greetings", "note": "Works for hello and goodbye, which is very efficient." },
+  { "id": 23, "language": "Italian", "lang": "it-IT", "phrase": "Grazie", "native": "Grazie", "meaning": "thank you", "category": "polite", "note": "Say all three syllables: gra-tsee-eh." },
+  { "id": 24, "language": "Italian", "lang": "it-IT", "phrase": "Piano piano si va lontano", "native": "Piano piano si va lontano", "meaning": "slowly, slowly, you go far", "category": "life lessons", "note": "What I keep telling myself as a beginner again." },
+  { "id": 25, "language": "Italian", "lang": "it-IT", "phrase": "Quanto costa?", "native": "Quanto costa?", "meaning": "how much does it cost?", "category": "travel", "note": "Very close to Spanish, which helps a lot." },
+  { "id": 26, "language": "Italian", "lang": "it-IT", "phrase": "Non ho capito", "native": "Non ho capito", "meaning": "I didn't understand", "category": "learning", "note": "I say this one a lot right now, and that is okay." },
+  { "id": 27, "language": "Italian", "lang": "it-IT", "phrase": "Piacere", "native": "Piacere", "meaning": "nice to meet you", "category": "greetings", "note": "Short for piacere di conoscerti." },
+  { "id": 28, "language": "Italian", "lang": "it-IT", "phrase": "Può ripetere, per favore?", "native": "Può ripetere, per favore?", "meaning": "can you repeat that, please?", "category": "learning", "note": "My survival phrase in Italian class." }
+]

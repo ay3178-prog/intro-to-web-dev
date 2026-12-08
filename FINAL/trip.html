@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost in Translation | Trip Planner</title>
+    <!-- Google Fonts: Courier Prime & DM Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/var.css" />
+    <link rel="stylesheet" href="css/xstyle.css" />
+    <!-- final.css = everything new i added for the final -->
+    <link rel="stylesheet" href="css/final.css" />
+  </head>
+
+  <body>
+    <!-- HEADER: logo on the left, nav on the right, it sticks to the top when you scroll -->
+    <header class="site-header">
+      <!-- logo goes back to the home page -->
+      <a class="logo" href="index.html">LT</a>
+
+      <nav>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <!-- dropdown: i made a list inside a list -->
+          <li class="has-dropdown">
+            <a href="blog.html">Languages</a>
+            <ul>
+              <li><a href="blog.html#hindi">Hindi</a></li>
+              <li><a href="blog.html#spanish">Spanish</a></li>
+              <li><a href="blog.html#turkish">Turkish</a></li>
+              <li><a href="blog.html#italian">Italian</a></li>
+            </ul>
+          </li>
+          <!-- NEW for the final: second dropdown for the pages you can actually use -->
+          <li class="has-dropdown">
+            <a href="phrasebook.html" class="current">Learn</a>
+            <ul>
+              <li><a href="phrasebook.html">Phrasebook</a></li>
+              <li><a href="practice.html">Practice quiz</a></li>
+              <li><a href="trip.html">Trip planner</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- this started as my week 9 homework, got buttons in week 10, and objects in week 12.
+           for the final i moved it into the site and gave it my colors -->
+      <section class="page-intro rust-band">
+        <p class="eyebrow">learn</p>
+        <h1 id="title"></h1>
+        <p id="sentence"></p>
+      </section>
+
+      <section class="trip">
+        <div class="trip-grid">
+          <!-- CONTROLS -->
+          <div class="trip-card">
+            <p class="post-label">plan it</p>
+            <label for="name-input" class="trip-label">Your name</label>
+            <input type="text" id="name-input" class="trip-input" placeholder="Type your name" />
+
+            <div class="stepper">
+              <span class="trip-label">Nights</span>
+              <button class="step-btn" id="nights-minus" type="button" aria-label="One less night">&minus;</button>
+              <span class="step-count" id="nights-count"></span>
+              <button class="step-btn" id="nights-plus" type="button" aria-label="One more night">+</button>
+            </div>
+
+            <div class="stepper">
+              <span class="trip-label">Travelers</span>
+              <button class="step-btn" id="travelers-minus" type="button" aria-label="One less traveler">&minus;</button>
+              <span class="step-count" id="travelers-count"></span>
+              <button class="step-btn" id="travelers-plus" type="button" aria-label="One more traveler">+</button>
+            </div>
+
+            <div class="trip-buttons">
+              <button class="button" id="new-trip" type="button">New random trip</button>
+              <button class="button button-ghost" id="clear-trip" type="button">Clear saved trip</button>
+            </div>
+          </div>
+
+          <!-- COST -->
+          <div class="trip-card">
+            <p class="post-label" id="cost-heading"></p>
+            <ul class="cost-list" id="breakdown"></ul>
+            <p class="per-person" id="per-person"></p>
+            <p class="trip-message" id="message"></p>
+          </div>
+
+          <!-- DETAILS (built with a loop over Object.keys) -->
+          <div class="trip-card">
+            <p class="post-label" id="details-heading"></p>
+            <ul class="detail-list" id="details"></ul>
+          </div>
+
+          <!-- PHRASES -->
+          <div class="trip-card">
+            <p class="post-label" id="phrases-heading"></p>
+            <ul class="trip-phrases" id="phrases"></ul>
+            <a href="phrasebook.html">See all my phrases &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="phrasebook.html">Phrasebook</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+      </ul>
+      <p>&copy; 2026 Aparna &middot; Lost in Translation</p>
+      <p class="credit">Music: "Foreign" by Moavii, from freetouse.com</p>
+    </footer>
+
+    <script src="js/trip.js"></script>
+  </body>
+</html>

@@ -1,0 +1,685 @@
+/* FINAL: everything new i added for the final project
+   xstyle.css is still my midterm styles, untouched. this file loads after it */
+
+/* GSAP does the smooth scrolling on the blog now, and css smooth scroll fights with it
+   (the page would stutter), so i turned the css one off */
+html {
+  scroll-behavior: auto;
+}
+
+/* hidden but screen readers still read it (for the search label) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* NAV: 5 links now, so a little less space between them */
+nav ul {
+  gap: 26px;
+}
+
+/* the hindi script, smaller and under the english letters */
+.native {
+  display: block;
+  font-family: var(--body-font);
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ---------- BUTTON EXTRAS ---------- */
+/* outline button for the hero (sits on the photo) */
+.button-outline {
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+}
+
+/* ghost button: rust outline on light backgrounds */
+.button-ghost {
+  background: transparent;
+  border: 1px solid var(--rust);
+  color: var(--rust);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- HOME: HERO ---------- */
+/* GSAP animates the hero text now, so i turned off the old css keyframe
+   (if both run, the text animates twice) */
+.hero-text {
+  animation: none;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* my music button, replaces the grey default audio player */
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 8px 18px 8px 8px;
+  border: none;
+  border-radius: var(--pill);
+  background: rgba(251, 246, 238, 0.92);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.music-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--rust);
+  color: var(--white);
+}
+
+/* while it's playing the note circle turns mustard and spins slowly like a record */
+.music-btn.is-playing .music-icon {
+  background: var(--mustard);
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- HOME: PHRASE OF THE DAY ---------- */
+.daily {
+  display: flex;
+  justify-content: center;
+  padding: 72px 40px;
+}
+
+.daily-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--mustard);
+  padding: 40px;
+  text-align: center;
+}
+
+.daily-card .eyebrow {
+  color: var(--rust);
+}
+
+.daily-language {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.daily-phrase {
+  font-size: 2.6rem;
+  color: var(--navy);
+  margin: 6px 0 14px;
+}
+
+/* the meaning is hidden until you click reveal */
+.daily-meaning {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  transition: max-height 0.4s, opacity 0.4s, margin 0.4s;
+}
+
+.daily-meaning.is-shown {
+  max-height: 200px;
+  opacity: 1;
+  margin: 0 0 18px;
+}
+
+.daily-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.daily-more {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+}
+
+/* little note under "hear it" when a voice is missing */
+.hear-note {
+  min-height: 1em;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- BLOG ---------- */
+/* stops the sticky header from covering the title when you come from another page's dropdown */
+.post {
+  scroll-margin-top: 90px;
+}
+
+/* scrollspy: the language you're reading gets filled in */
+.jump-links a.is-active {
+  background: var(--paper);
+  color: var(--rust);
+}
+
+/* ---------- PHRASEBOOK ---------- */
+.search-wrap {
+  margin: 28px auto 0;
+  max-width: 460px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1rem;
+}
+
+.search-box:focus {
+  outline: 3px solid var(--mustard);
+}
+
+/* filter buttons look like the blog jump links */
+.filter-btn {
+  padding: 8px 22px;
+  border: 1px solid var(--paper);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn:focus,
+.filter-btn.is-active {
+  background: var(--paper);
+  color: var(--rust);
+}
+
+.phrasebook {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.result-count {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* the cards: as many columns as fit, each at least 240px wide */
+.phrase-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 22px;
+  border: none;
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--body-font);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.phrase-card:hover,
+.phrase-card:focus {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--sand);
+}
+
+.phrase-card .post-label {
+  font-size: 0.75rem;
+}
+
+.card-phrase {
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.card-meaning {
+  color: var(--muted);
+}
+
+/* ---------- BOOTSTRAP OVERRIDES ----------
+   bootstrap is only on the phrasebook + practice pages (modal, form-select, progress bar).
+   these rules repaint its pieces in my colors and fonts so nothing is bootstrap blue */
+:root {
+  --bs-body-font-family: var(--body-font);
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-primary: var(--rust);
+  --bs-primary-rgb: 168, 67, 42;
+  --bs-border-radius: var(--radius);
+  --bs-link-color: var(--rust);
+  --bs-link-hover-color: var(--ink);
+}
+
+/* bootstrap changes some of my midterm styles, so i put them back */
+body {
+  line-height: 1.6;
+}
+
+nav ul,
+.site-footer ul,
+.jump-links,
+.tags {
+  margin-bottom: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+.modal-content {
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--rust);
+}
+
+.modal-header,
+.modal-footer {
+  border: none;
+}
+
+.modal-body h2 {
+  color: var(--navy);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.modal-native {
+  color: var(--muted);
+  font-size: 1.2rem;
+  margin: 4px 0 0;
+}
+
+.modal-footer {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.modal-footer .hear-note {
+  width: 100%;
+  margin: 0;
+}
+
+/* only hindi has a second script, so the empty lines hide for the other languages */
+.modal-native:empty,
+.modal-footer .hear-note:empty {
+  display: none;
+}
+
+.tags-inline span {
+  background: var(--sand);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* bootstrap's dark see-through background behind the popup, made warmer */
+.modal-backdrop.show {
+  background: var(--navy);
+  opacity: 0.6;
+}
+
+.form-select {
+  margin-top: 6px;
+  border: 1px solid var(--sand);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--body-font);
+  border-radius: var(--pill);
+}
+
+.form-select:focus {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px rgba(168, 67, 42, 0.25);
+}
+
+.progress {
+  height: 10px;
+  background: var(--sand);
+  border-radius: var(--pill);
+  margin-top: 24px;
+}
+
+.progress-bar {
+  background: var(--rust);
+  transition: width 0.4s ease;
+}
+
+/* ---------- PRACTICE QUIZ ---------- */
+.practice-page {
+  background: var(--rust);
+}
+
+.quiz-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 64px 40px;
+}
+
+.quiz-card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 12px 12px 0 var(--mustard);
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.best {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.quiz-count {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.quiz-ask {
+  margin: 28px 0 0;
+  color: var(--muted);
+}
+
+.quiz-phrase {
+  font-size: 2.6rem;
+  color: var(--navy);
+  margin: 6px 0 14px;
+}
+
+.hear-small {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.option {
+  padding: 14px;
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--rust);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+/* right answer goes mustard, wrong one goes rust */
+.option.is-right {
+  background: var(--mustard);
+  border-color: var(--mustard);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.option.is-wrong {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--white);
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin: 18px 0;
+}
+
+.quiz-stats {
+  margin: 24px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+#end-area h1 {
+  font-size: 3rem;
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+/* ---------- TRIP PLANNER ---------- */
+.trip {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.trip-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  border-top: 4px solid var(--rust);
+}
+
+.trip-label {
+  display: block;
+  font-weight: 500;
+  margin: 16px 0 6px;
+}
+
+.trip-input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--sand);
+  border-radius: var(--pill);
+  background: var(--paper);
+  font-family: var(--body-font);
+  font-size: 1rem;
+}
+
+.trip-input:focus {
+  outline: none;
+  border-color: var(--rust);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepper .trip-label {
+  width: 90px;
+  margin: 14px 0;
+}
+
+.step-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rust);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rust);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.step-btn:hover:not(:disabled) {
+  background: var(--rust);
+  color: var(--white);
+}
+
+/* the guard from week 10: you can't go past the limit and the button fades out */
+.step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.step-count {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.trip-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cost-list,
+.detail-list,
+.trip-phrases {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+
+.cost-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--sand);
+}
+
+.cost-list .total {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.per-person {
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+
+.trip-message {
+  color: var(--rust);
+}
+
+.detail-list li,
+.trip-phrases li {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+/* the % stripes from week 9 */
+.trip-phrases .even,
+.detail-list li:nth-child(odd) {
+  background: var(--paper);
+}
+
+/* ---------- PHONES ---------- */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 16px;
+  }
+
+  .daily,
+  .quiz-wrap {
+    padding: 40px 20px;
+  }
+
+  .daily-card,
+  .quiz-card {
+    padding: 28px 20px;
+    box-shadow: 8px 8px 0 var(--mustard);
+  }
+
+  .daily-phrase,
+  .quiz-phrase {
+    font-size: 2rem;
+  }
+
+  /* answer buttons stack into one column */
+  .options,
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* REDUCE MOTION (week 14): the prof's three lines, plus my spinning record.
+   GSAP checks this too in my js, and just skips the animations */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .music-btn.is-playing .music-icon {
+    animation: none;
+  }
+}
