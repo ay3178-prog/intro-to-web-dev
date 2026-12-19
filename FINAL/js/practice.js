@@ -6,6 +6,8 @@
 // - showing/hiding the question and end screens with classList: week 10
 //   https://github.com/Kadee80/WebDevF26/blob/main/Week10/Week10_2/ClassList_Show_Hide/README.md
 // - the phrases are an array of objects from the JSON file: weeks 12 + 13
+// - the progress bar growing with scaleX: week 14, GSAP (the progress bar example)
+//   https://github.com/Kadee80/WebDevF26/blob/main/Week14/GSAP/README.md
 // - mixing them up with .sort(): week 12 ("figure it out: sort an array")
 //   https://github.com/Kadee80/WebDevF26/blob/main/Week12/JS_Objects/README.md
 
@@ -83,6 +85,12 @@ function render() {
   document.querySelector('#question-area').classList.toggle('is-hidden', finished)
   document.querySelector('#end-area').classList.toggle('is-hidden', !finished)
   document.querySelector('#streak').textContent = `Streak: ${streak}`
+
+  // progress bar: how much of the round is done, from 0 to 1 (1 = full)
+  // once you answer, that question counts as done
+  const done = answered ? questionNumber + 1 : questionNumber
+  const amount = total === 0 ? 0 : Math.min(done, total) / total
+  gsap.to('#progress-fill', { scaleX: amount, duration: 0.4, ease: 'power2.out' })
 
   if (finished) {
     document.querySelector('#count').textContent = `Question ${total} / ${total}`

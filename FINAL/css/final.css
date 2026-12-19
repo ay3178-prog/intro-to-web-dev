@@ -448,6 +448,22 @@ h3 {
   margin: 0;
 }
 
+/* progress bar: the fill starts squished to nothing (scaleX 0) and GSAP stretches it from the left */
+.progress-track {
+  height: 10px;
+  margin-top: 20px;
+  border-radius: var(--pill);
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 .quiz-phrase {
   font-size: 2.6rem;
   color: var(--navy);

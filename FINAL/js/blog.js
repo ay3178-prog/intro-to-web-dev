@@ -18,6 +18,13 @@ const jumpLinks = document.querySelectorAll('.jump-links a')
 jumpLinks.forEach(function (link) {
   link.addEventListener('click', function (event) {
     event.preventDefault() // stop the normal instant jump
+
+    // PROBLEM i ran into: if a story hadn't faded in yet, it was still pushed down 40px by the reveal,
+    // so ScrollTo measured the wrong spot and the story ended up under my header.
+    // fix: put the story in its real place first (y: 0), THEN scroll to it
+    const story = document.querySelector(this.dataset.target)
+    gsap.to(story, { y: 0, opacity: 1, duration: 0 })
+
     gsap.to(window, {
       duration: 1,
       scrollTo: { y: this.dataset.target, offsetY: 80 },
@@ -26,21 +33,20 @@ jumpLinks.forEach(function (link) {
   })
 })
 
-// ---------- 2. STORIES FADE IN (ScrollTrigger) ----------
-// each story fades in when its top reaches 80% down the screen.
-// PROBLEM i ran into: when the stories also slid up 40px, the jump links stopped in the wrong spot,
-// because the story wasn't in its real place yet when ScrollTo measured it.
-// fix: fade only (no sliding), so the story is always where ScrollTo thinks it is
+// ---------- 2. STORIES SLIDE UP (ScrollTrigger) ----------
+// the reveal from the ScrollTrigger notes: each story starts 40px lower and see-through,
+// waits a moment (delay), then slides up and fades in when its top reaches 80% down the screen
 gsap.utils.toArray('.reveal').forEach(function (story) {
   gsap.from(story, {
     opacity: 0,
+    y: 40,
     duration: 0.8,
+    delay: 0.3, // the little pause before it shows up
     ease: 'power2.out',
     scrollTrigger: {
       trigger: story,
       start: 'top 80%',
-      // play on the way down and stay. stories disappearing when you scroll back up felt annoying
-      toggleActions: 'play none none none',
+      toggleActions: 'play none none reverse', // plays going down, rewinds if you scroll back above it
     },
   })
 })
